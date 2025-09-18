@@ -20,8 +20,8 @@ The database should be setup for public access with the production pearce ip add
 
 # Pearce Initialization
 
-In order to setup the database initial configuration, an ip address needs to be whitelisted temporarily to allow for this setup. Once whitelisted the connection information for the database 
-is loaded into the settings.py file of the recent pearce python django instance. The following three commands populates the default schema and values into the GCP instance
+In order to setup the database initial configuration, an ip address needs to be whitelisted temporarily to allow for the pearce team to perform this setup. Once whitelisted, the connection information for the database 
+is loaded into the settings.py file of the most recent pearce python django instance hosted on that ip address. The following three commands populates the default schema and values into the GCP instance
 1. python manage.py migrate
 2. python manage.py loaddata predefined_tables/Role.json
 3. python manage.py loaddata predefined_tables/ScenarioState.json
@@ -30,13 +30,12 @@ Once the default schema and tables are configured a system admin account is crea
 
 # Production Pearce Site Integration
 
-Once the database is setup correctly, it needs to be connected with the production pearce-sim.org application. Organization connections and configuration are managed by a configuration microservice 
-that is hosted in the University of Massachusetts, Amherst cloud. The connection information is loaded into this service which the production python django service at pearce-sim.org connects to on startup.
-When the pearce connection string information is provided in the configuration service, the production backend service is restarted prompting it to pick up connection information for the new NYU database.
-The NYU portal within pearce will not reside on the pearce-sim.org site. Further data management and database enrichment will be handled by the system administrator of Pearce at NYU through the user interface.
+Once the database is setup correctly, it needs to be connected with the production pearce-sim.org application. Organization connections and configuration are managed by a configuration manager microservice 
+that is hosted within the University of Massachusetts, Amherst IT infrastructure. When the NYU database connection string is provided to the configuration service, the production pearce backend service hosted in AWS is restarted.
+At this point the updated configuration is loaded into the production application and the NYU portal will now appear on the pearce-sim.org site. Further data management and database enrichment will be handled by the system administrator of Pearce at NYU through the user interface.
 
 # Maintenance
 
-As the production pearce application grows we will release new changes fairly regularly. With each release pushed to production a detailed set of release notes will be 
-provided to the NYU IT team. Certain releases will involve database changes. This will require outside connections from the pearce team to apply these migrations when the release is performed. 
+As the production pearce application grows changes will be released fairly regularly. With each release, a detailed set of release notes will be 
+provided to the NYU IT team. Certain releases will involve database changes. This will require temporary whitelisting of outside connections from the pearce team to apply these migrations when the release is performed. 
 This cordination will be made with the current system administrator Francisco Castra to ensure database integrity.
